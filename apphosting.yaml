@@ -62,11 +62,11 @@ env:
     availability:
       - RUNTIME
   - variable: GOOGLE_REVIEWS_URL
-    value: https://share.google/CXVLfLhnIW2oIhY9i
+    value: https://www.google.com/maps?cid=3846124717335584462
     availability:
       - RUNTIME
   - variable: GOOGLE_WRITE_REVIEW_URL
-    value: "https://www.google.com/search?q=Bryant+Digital+Solutions&kgmid=/g/11n9c6xgb0#lrd=0x4ef644c2eb5923ad:0x80ecb762e6c3ad84,3,,,,"
+    value: "https://g.page/r/Cc4eo4INLmA1EBM/review"
     availability:
       - RUNTIME
   - variable: ALLOWED_ORIGINS

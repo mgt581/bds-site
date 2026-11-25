@@ -18,8 +18,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const form = document.querySelector("#review-form");
   const openButtons = document.querySelectorAll(".reviews-open-form");
   const closeButton = document.querySelector(".review-form-close");
-  const googleReviewButton = document.querySelector(".reviews-google-button");
-  const googleProfileLinks = document.querySelectorAll(".reviews-google-profile");
 
   let reviews = [];
   let activeIndex = 0;
@@ -149,11 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Reviews could not be loaded.");
       reviews = Array.isArray(data.reviews) ? data.reviews : [];
-      const profileUrl = data.google?.profileUrl;
-      if (profileUrl) googleProfileLinks.forEach((link) => { link.href = profileUrl; });
-      if (data.google?.writeReviewUrl && googleReviewButton) {
-        googleReviewButton.href = data.google.writeReviewUrl;
-      }
+      // Keep the Google links set in reviews.html (the profile Alex manages).
 
       if (summary) {
         if (data.google?.rating && data.google?.totalReviewCount) {
