@@ -165,12 +165,13 @@ document.addEventListener("DOMContentLoaded", () => {
       renderReview();
       restartAutoplay();
     } catch (error) {
-      if (summary) summary.textContent = "Reviews temporarily unavailable";
+      // If the reviews server can't be reached, point people to Google instead of showing an error.
+      if (summary) summary.textContent = "Read and leave our reviews on Google";
       if (slide) {
         slide.replaceChildren();
         const message = document.createElement("p");
         message.className = "reviews-error";
-        message.textContent = error.message || "Reviews could not be loaded. Please try again.";
+        message.textContent = "Our customer reviews live on Google. Tap “Leave a Google Review” above to read them or add your own.";
         slide.append(message);
       }
     }

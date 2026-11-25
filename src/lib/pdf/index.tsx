@@ -108,7 +108,7 @@ function AuditPdfDocument({ input }: { input: ReportInput }) {
         <View style={styles.ctaBox}>
           <Text style={styles.ctaTitle}>Ready to fix these issues?</Text>
           <Text style={styles.ctaText}>Book a free 30-minute strategy call with our team.</Text>
-          <Link src="https://bryantdigitalsolutions.com/contactus.html" style={styles.ctaLink}>
+          <Link src="https://bryantdigitalsolutions.co.uk/contactus.html" style={styles.ctaLink}>
             bryantdigitalsolutions.com/contactus.html
           </Link>
         </View>

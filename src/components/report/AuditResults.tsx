@@ -43,7 +43,7 @@ export function AuditResults({
           <a href={`/api/reports/${reportId}/pdf`}>
             <Button variant="outline">Download PDF</Button>
           </a>
-          <a href="https://bryantdigitalsolutions.com/contactus.html">
+          <a href="https://bryantdigitalsolutions.co.uk/contactus.html">
             <Button variant="secondary">Book a Strategy Call</Button>
           </a>
         </div>
@@ -74,7 +74,7 @@ export function AuditResults({
         <p className="mt-2 text-sm text-gray-300">
           Book a free 30-minute strategy call and we&apos;ll walk you through a custom action plan.
         </p>
-        <a href="https://bryantdigitalsolutions.com/contactus.html">
+        <a href="https://bryantdigitalsolutions.co.uk/contactus.html">
           <Button variant="secondary" className="mt-4">
             Book a Free Strategy Call
           </Button>

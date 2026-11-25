@@ -37,7 +37,7 @@ env:
       - BUILD
       - RUNTIME
   - variable: NEXT_PUBLIC_FRONTEND_URL
-    value: https://bryantdigitalsolutions.com
+    value: https://bryantdigitalsolutions.co.uk
     availability:
       - BUILD
       - RUNTIME
@@ -70,7 +70,7 @@ env:
     availability:
       - RUNTIME
   - variable: ALLOWED_ORIGINS
-    value: https://bryantdigitalsolutions.com,https://www.bryantdigitalsolutions.com,https://mgt581.github.io
+    value: https://bryantdigitalsolutions.co.uk,https://www.bryantdigitalsolutions.co.uk,https://bryantdigitalsolutions.com,https://www.bryantdigitalsolutions.com,https://mgt581.github.io
     availability:
       - RUNTIME
   - variable: RELEASE_ID

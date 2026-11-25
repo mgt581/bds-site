@@ -22,7 +22,7 @@ export function renderCustomerEmail({
   const subject = `Your Free SEO Audit for ${businessName} is Ready!`
   const topRecs = recommendations.slice(0, 3)
   const reportLink = `${APP_URL}/audit/${reportId}`
-  const bookingLink = 'https://bryantdigitalsolutions.com/contactus.html'
+  const bookingLink = 'https://bryantdigitalsolutions.co.uk/contactus.html'
 
   const html = `
   <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#f3f4f6;padding:24px 0;">

@@ -85,6 +85,17 @@ document.addEventListener('DOMContentLoaded', () => {
       setAuditMode();
       if (status) status.textContent = 'Enquiry sent successfully. Please check your inbox for confirmation.';
     } catch (error) {
+      // The lead is already saved above. If the audit server can't be reached
+      // from this page, carry on to the hosted audit page with the details filled in.
+      const networkError = error instanceof TypeError || /failed to fetch/i.test(String(error && error.message));
+      if (isAudit && networkError) {
+        const query = new URLSearchParams({
+          name: payload.name, email: payload.email, phone: payload.phone || '',
+          website: payload.website, businessName: payload.businessName || '',
+        });
+        window.location.assign(`${BACKEND_ORIGIN}/free-audit?${query.toString()}`);
+        return;
+      }
       if (status) {
         status.classList.add('is-error');
         status.textContent = error instanceof Error ? error.message : 'Unable to submit. Please call 07843 969254.';

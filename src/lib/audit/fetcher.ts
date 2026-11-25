@@ -33,7 +33,7 @@ export async function fetchPage(url: string, timeoutMs = DEFAULT_TIMEOUT_MS): Pr
         signal: controller.signal,
         headers: {
           'User-Agent':
-            'Mozilla/5.0 (compatible; BDSAuditBot/1.0; +https://bryantdigitalsolutions.com/bot)',
+            'Mozilla/5.0 (compatible; BDSAuditBot/1.0; +https://bryantdigitalsolutions.co.uk/bot)',
           Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
         },
       })

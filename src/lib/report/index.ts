@@ -124,7 +124,7 @@ export function generateHtmlReport(input: ReportInput): string {
     <div style="background:${BRAND_DARK};border-radius:12px;padding:32px 24px;text-align:center;margin-bottom:24px;">
       <h2 style="margin:0 0 8px;font-size:18px;color:#fff;">Ready to fix these issues?</h2>
       <p style="margin:0 0 20px;font-size:14px;color:#d1d5db;">Book a free 30-minute strategy call with our team and we'll walk you through a custom action plan.</p>
-      <a href="https://bryantdigitalsolutions.com/contactus.html" style="display:inline-block;background:${BRAND_GOLD};color:${BRAND_DARK};font-weight:700;padding:12px 28px;border-radius:8px;text-decoration:none;font-size:14px;">Book a Free Strategy Call</a>
+      <a href="https://bryantdigitalsolutions.co.uk/contactus.html" style="display:inline-block;background:${BRAND_GOLD};color:${BRAND_DARK};font-weight:700;padding:12px 28px;border-radius:8px;text-decoration:none;font-size:14px;">Book a Free Strategy Call</a>
     </div>
 
     <div style="text-align:center;padding:16px;font-size:12px;color:#9ca3af;">

@@ -1,6 +1,8 @@
 import type { NextRequest } from 'next/server'
 
 const DEFAULT_ALLOWED_ORIGINS = [
+  'https://bryantdigitalsolutions.co.uk',
+  'https://www.bryantdigitalsolutions.co.uk',
   'https://bryantdigitalsolutions.com',
   'https://www.bryantdigitalsolutions.com',
   'https://mgt581.github.io',
