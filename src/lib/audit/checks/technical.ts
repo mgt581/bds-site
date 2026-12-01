@@ -30,8 +30,7 @@ export async function runTechnicalChecks(
   if (!robotsRes.ok) {
     robotsIssues.push('robots.txt file not found')
   } else {
-    const lower = robotsRes.body.toLowerCase()
-    if (/user-agent:\s*\*[\s\S]*?disallow:\s*\/\s*(\n|$)/i.test(lower)) {
+    if (robotsBlocksGooglebot(robotsRes.body)) {
       blocksGooglebot = true
       robotsIssues.push('robots.txt may be blocking all crawlers from the entire site')
     }
@@ -89,4 +88,32 @@ export async function runTechnicalChecks(
     },
     httpStatus: { code: fetchResult.status, issues: statusIssues },
   }
+}
+
+/**
+ * True if robots.txt stops Googlebot crawling the whole site. Rules are read per group: a
+ * Googlebot group wins over the "*" group, and blocking other bots (e.g. GPTBot) doesn't count.
+ */
+export function robotsBlocksGooglebot(body: string): boolean {
+  const groups: Array<{ agents: string[]; rules: Array<{ allow: boolean; path: string }> }> = []
+  let current: { agents: string[]; rules: Array<{ allow: boolean; path: string }> } | null = null
+  for (const raw of body.split(/\r?\n/)) {
+    const line = raw.replace(/#.*/, '').trim()
+    const match = /^([a-z-]+)\s*:\s*(.*)$/i.exec(line)
+    if (!match) continue
+    const key = match[1].toLowerCase()
+    const value = match[2].trim()
+    if (key === 'user-agent') {
+      if (!current || current.rules.length) { current = { agents: [], rules: [] }; groups.push(current) }
+      current.agents.push(value.toLowerCase())
+    } else if ((key === 'allow' || key === 'disallow') && current) {
+      current.rules.push({ allow: key === 'allow', path: value })
+    }
+  }
+  const forAgent = (name: string) => groups.filter((g) => g.agents.includes(name))
+  const applicable = forAgent('googlebot').length ? forAgent('googlebot') : forAgent('*')
+  const rules = applicable.flatMap((g) => g.rules)
+  const blocksRoot = rules.some((r) => !r.allow && r.path === '/')
+  const allowsRoot = rules.some((r) => r.allow && (r.path === '/' || r.path === ''))
+  return blocksRoot && !allowsRoot
 }

@@ -53,6 +53,10 @@ env:
     secret: bdsResendApiKey
     availability:
       - RUNTIME
+  - variable: ANTHROPIC_API_KEY
+    secret: bdsAnthropicApiKey
+    availability:
+      - RUNTIME
   - variable: OPENAI_API_KEY
     secret: bdsOpenAiApiKey
     availability:
